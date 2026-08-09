@@ -1,4 +1,8 @@
-import type { LAYOUT_PRESET, PAGE_TYPE } from "../constants/index.js";
+import type {
+  FORM_FIELD_TYPE,
+  LAYOUT_PRESET,
+  PAGE_TYPE,
+} from "../constants/index.js";
 
 export type {
   ContentSection,
@@ -140,6 +144,51 @@ export interface DataFeed {
   updatedAt: string;
 }
 
+export type FormFieldType =
+  (typeof FORM_FIELD_TYPE)[keyof typeof FORM_FIELD_TYPE];
+
+export interface FormField {
+  key: string;
+  label: string;
+  type: FormFieldType;
+  required: boolean;
+  placeholder?: string;
+  options?: string[];
+}
+
+/**
+ * Public form definition (no notification settings).
+ * From `GET /public/sites/:siteId/forms/:formId`.
+ */
+export interface Form {
+  id: string;
+  siteId: string;
+  name: string;
+  slug: string;
+  fields: FormField[];
+  successMessage?: string;
+  honeypotFieldKey: string;
+}
+
+export interface FormSubmission {
+  id: string;
+  formId: string;
+  siteId: string;
+  fields: Record<string, unknown>;
+  sourceUrl?: string;
+  status: string;
+  entityType: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type FormSubmitAccepted = {
+  id: string;
+  accepted: true;
+};
+
+export type FormSubmitResult = FormSubmission | FormSubmitAccepted;
+
 export interface ApiEnvelope<T> {
   success: boolean;
   message: string;
@@ -162,6 +211,11 @@ export interface CmsRequestOptions {
 
 export type LocaleOptions = CmsRequestOptions & {
   locale?: string;
+};
+
+export type FormSubmitOptions = CmsRequestOptions & {
+  startedAt?: number;
+  sourceUrl?: string;
 };
 
 export interface CmsClientConfig {

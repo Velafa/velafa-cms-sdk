@@ -10,6 +10,7 @@ Tenant
         ├── Environments (env_…)  ← each pins a content version
         ├── Locales
         ├── Data feeds (public delivery is site-scoped by key/locale)
+        ├── Forms (site-scoped public get + submit)
         └── Versioned content (templates, collections, entries, pages)
 ```
 
@@ -27,7 +28,9 @@ There is **no public discovery API**. You configure these ids (and the Atlas bas
 | `/public/sites/...` | None | This SDK / headless websites |
 | Admin routes (`/sites/...`, `/auth/...`, …) | JWT cookie + `tenantId` | Velafa CMS admin |
 
-Do not call admin APIs from a public website. Prefer **server-side** fetches (RSC, route handlers). Atlas does not expose CORS middleware for browser-direct calls.
+Do not call admin APIs from a public website. Prefer **server-side** fetches (RSC, route handlers) for reads.
+
+**Form submissions** are the first public **write** (`POST .../forms/:formId/submissions`). Atlas enables CORS for those public form routes using the site’s **Primary URL** (`domain`), each environment’s **domain**, and any extra **Allowed origins**. Browser-direct GETs for other public resources are still not the intended pattern — use the SDK from the server when possible.
 
 ## Resolve vs publish
 
@@ -98,6 +101,23 @@ await cms.getDataFeed(SPOTIFY_LIVE_KEY.TOP_TRACKS_THIS_YEAR);
 ```
 
 `this_year` maps to Spotify’s `medium_term` affinity (~last 6 months), not a calendar year.
+
+## Forms
+
+Forms are **site-scoped** for public delivery (not env-pinned). Load the definition, render fields, then POST submissions:
+
+```ts
+import { createFormSubmissionTimer } from "@velafa/cms-sdk";
+
+const form = await cms.getForm("form_…");
+const timer = createFormSubmissionTimer();
+await cms.submitForm(form.id, { email: "a@b.c", [form.honeypotFieldKey]: "" }, {
+  ...timer,
+  sourceUrl: "https://www.example.com/contact",
+});
+```
+
+Public `Form` omits notification settings. Include `honeypotFieldKey` as an empty hidden field. Pass `startedAt` from `createFormSubmissionTimer()` so Atlas can reject bots that submit too quickly.
 
 ## Media
 

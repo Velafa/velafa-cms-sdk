@@ -43,6 +43,10 @@ These codes appear on failed JSON envelopes (and are set on `CmsApiError.code` w
 | `DATA_FEED_NOT_FOUND` | 404 | No data feed for key/locale |
 | `ARTIFACT_NOT_FOUND` | 404 | Sitemap, llms.txt, llms-full.txt, or robots.txt never published for the env |
 | `ENVIRONMENT_NOT_FOUND` | 404 | `envId` missing or not under `siteId` |
+| `FORM_NOT_FOUND` | 404 | No form for `formId` under `siteId` |
+| `SUBMISSION_FORM_NOT_FOUND` | 404 | Submit targeted a missing form |
+| `SUBMISSION_VALIDATION_FAILED` | 400 | Required/invalid field values on submit |
+| `SUBMISSION_RATE_LIMITED` | 429 | Too many submissions from the same client |
 | `VALIDATION_FAILED` | 400 | Missing/invalid input (e.g. resolve without `path`) |
 
 SDK-generated codes (not from Atlas):

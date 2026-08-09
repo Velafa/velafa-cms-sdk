@@ -1,8 +1,13 @@
-export { createCmsClient, type CmsClient } from "./client.js";
+export {
+  createCmsClient,
+  createFormSubmissionTimer,
+  type CmsClient,
+} from "./client.js";
 export {
   CONTENT_TYPE,
   ENV_VAR,
   ERROR_CODE,
+  FORM_FIELD_TYPE,
   GALLERY_VARIANT,
   LAYOUT_PRESET,
   PAGE_TYPE,
@@ -24,6 +29,13 @@ export type {
   CtaSection,
   CtaSectionData,
   Entry,
+  Form,
+  FormField,
+  FormFieldType,
+  FormSubmission,
+  FormSubmitAccepted,
+  FormSubmitOptions,
+  FormSubmitResult,
   GallerySection,
   GallerySectionData,
   GallerySectionItem,

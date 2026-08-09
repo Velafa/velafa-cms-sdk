@@ -3,12 +3,15 @@ import {
   CONTENT_TYPE,
   CONTENT_TYPE_MATCH,
   HTTP_HEADER,
+  HTTP_METHOD,
 } from "./constants/index.js";
 import { parseEnvelope, unwrapEnvelope } from "./envelope.js";
 import { CmsApiError, throwClientError } from "./errors.js";
 import {
   buildCollectionEntriesUrl,
   buildDataFeedUrl,
+  buildFormSubmissionsUrl,
+  buildFormUrl,
   buildLlmsFullTxtUrl,
   buildLlmsTxtUrl,
   buildResolveUrl,
@@ -21,6 +24,9 @@ import type {
   CmsRequestOptions,
   DataFeed,
   Entry,
+  Form,
+  FormSubmitOptions,
+  FormSubmitResult,
   LocaleOptions,
   PublicSiteSettings,
   ResolveResult,
@@ -43,6 +49,17 @@ export interface CmsClient {
    * Env-pinned favicons and default Open Graph image for the configured `envId`.
    */
   getSiteSettings(options?: CmsRequestOptions): Promise<PublicSiteSettings>;
+  /** Public form definition (no notification settings). */
+  getForm(formId: string, options?: CmsRequestOptions): Promise<Form>;
+  /**
+   * Submit form field values. Pass `startedAt` from `createFormSubmissionTimer()`
+   * when measuring fill time; include the honeypot key from `getForm` as empty.
+   */
+  submitForm(
+    formId: string,
+    data: Record<string, unknown>,
+    options?: FormSubmitOptions,
+  ): Promise<FormSubmitResult>;
   /** Published sitemap.xml artifact (raw XML). */
   getSitemap(options?: CmsRequestOptions): Promise<string>;
   /** Published llms.txt artifact (plain text). */
@@ -51,6 +68,14 @@ export interface CmsClient {
   getLlmsFullTxt(options?: CmsRequestOptions): Promise<string>;
   /** Published robots.txt artifact (plain text). */
   getRobotsTxt(options?: CmsRequestOptions): Promise<string>;
+}
+
+/**
+ * Captures `Date.now()` when the user starts filling a form.
+ * Pass `startedAt` into `submitForm` so Atlas can reject suspiciously fast bots.
+ */
+export function createFormSubmissionTimer(): { startedAt: number } {
+  return { startedAt: Date.now() };
 }
 
 /**
@@ -106,6 +131,21 @@ export function createCmsClient(config: CmsClientConfig): CmsClient {
       return requestJson<PublicSiteSettings>(fetcher, url, options);
     },
 
+    async getForm(formId, options = {}) {
+      const url = buildFormUrl(baseUrl, config.siteId, formId);
+      return requestJson<Form>(fetcher, url, options);
+    },
+
+    async submitForm(formId, data, options = {}) {
+      const { startedAt, sourceUrl, ...requestOptions } = options;
+      const url = buildFormSubmissionsUrl(baseUrl, config.siteId, formId);
+      return requestJsonWrite<FormSubmitResult>(fetcher, url, {
+        fields: data,
+        startedAt,
+        sourceUrl,
+      }, requestOptions);
+    },
+
     async getSitemap(options = {}) {
       const url = buildSitemapUrl(baseUrl, config.siteId, config.envId);
       return requestText(fetcher, url, CONTENT_TYPE.XML, options);
@@ -151,10 +191,13 @@ function trimTrailingSlash(value: string): string {
   return value.replace(/\/+$/, "");
 }
 
-function toFetchInit(options: CmsRequestOptions): RequestInit {
+function toFetchInit(
+  options: CmsRequestOptions,
+  overrides: RequestInit = {},
+): RequestInit {
   const init: RequestInit & {
     next?: { revalidate?: number | false; tags?: string[] };
-  } = {};
+  } = { ...overrides };
 
   if (options.cache !== undefined) {
     init.cache = options.cache;
@@ -175,6 +218,26 @@ async function requestJson<T>(
   options: CmsRequestOptions,
 ): Promise<T> {
   const response = await safeFetch(fetcher, url, options);
+  return parseJsonEnvelope<T>(response);
+}
+
+async function requestJsonWrite<T>(
+  fetcher: typeof fetch,
+  url: string,
+  body: unknown,
+  options: CmsRequestOptions,
+): Promise<T> {
+  const response = await safeFetch(fetcher, url, options, {
+    method: HTTP_METHOD.POST,
+    headers: {
+      [HTTP_HEADER.CONTENT_TYPE]: CONTENT_TYPE.JSON,
+    },
+    body: JSON.stringify(body),
+  });
+  return parseJsonEnvelope<T>(response);
+}
+
+async function parseJsonEnvelope<T>(response: Response): Promise<T> {
   const body: unknown = await parseJsonBody(response);
   const envelope = parseEnvelope(body);
 
@@ -219,9 +282,10 @@ async function safeFetch(
   fetcher: typeof fetch,
   url: string,
   options: CmsRequestOptions,
+  overrides: RequestInit = {},
 ): Promise<Response> {
   try {
-    return await fetcher(url, toFetchInit(options));
+    return await fetcher(url, toFetchInit(options, overrides));
   } catch (error) {
     if (error instanceof CmsApiError) {
       throw error;

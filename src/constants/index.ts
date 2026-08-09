@@ -26,6 +26,24 @@ export const PAGE_TYPE = {
   DYNAMIC: "dynamic",
 } as const;
 
+export const FORM_FIELD_TYPE = {
+  TEXT: "text",
+  EMAIL: "email",
+  TEXTAREA: "textarea",
+  NUMBER: "number",
+  TEL: "tel",
+  URL: "url",
+  DATE: "date",
+  SELECT: "select",
+  RADIO: "radio",
+  CHECKBOX: "checkbox",
+} as const;
+
+export const HTTP_METHOD = {
+  GET: "GET",
+  POST: "POST",
+} as const;
+
 export const ERROR_CODE = {
   RESOLVE_NOT_FOUND: "RESOLVE_NOT_FOUND",
   DATA_FEED_NOT_FOUND: "DATA_FEED_NOT_FOUND",
@@ -78,6 +96,8 @@ export const API_PATH_SEGMENT = {
   COLLECTIONS: "collections",
   ENTRIES: "entries",
   DATA_FEEDS: "data-feeds",
+  FORMS: "forms",
+  SUBMISSIONS: "submissions",
   SITEMAP_XML: "sitemap.xml",
   LLMS_TXT: "llms.txt",
   LLMS_FULL_TXT: "llms-full.txt",

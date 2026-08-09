@@ -167,3 +167,34 @@ export function buildCollectionEntriesUrl(
   }
   return url.toString();
 }
+
+export function buildFormUrl(
+  baseUrl: string,
+  siteId: string,
+  formId: string,
+): string {
+  return new URL(
+    buildPublicSitePath(
+      siteId,
+      API_PATH_SEGMENT.FORMS,
+      encodeSegment(formId),
+    ),
+    `${trimTrailingSlash(baseUrl)}/`,
+  ).toString();
+}
+
+export function buildFormSubmissionsUrl(
+  baseUrl: string,
+  siteId: string,
+  formId: string,
+): string {
+  return new URL(
+    buildPublicSitePath(
+      siteId,
+      API_PATH_SEGMENT.FORMS,
+      encodeSegment(formId),
+      API_PATH_SEGMENT.SUBMISSIONS,
+    ),
+    `${trimTrailingSlash(baseUrl)}/`,
+  ).toString();
+}

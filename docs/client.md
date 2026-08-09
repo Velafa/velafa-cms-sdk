@@ -51,7 +51,7 @@ See [Caching](./caching.md).
 
 ## Envelope vs raw bodies
 
-JSON endpoints (`resolve`, `getDataFeed`) return Atlas’s envelope:
+JSON endpoints (`resolve`, `getDataFeed`, `getForm`, `submitForm`) return Atlas’s envelope:
 
 ```json
 { "success": true, "message": "Route resolved.", "data": { … } }
@@ -157,6 +157,61 @@ const settings = await cms.getSiteSettings({
 **Common errors:** `ENVIRONMENT_NOT_FOUND`.
 
 Use this for layout chrome (icons / default OG). Per-page OG still comes from `resolve().seo` (already merged with this default).
+
+## Forms
+
+Public forms are **site-scoped** (not env-pinned). Notification settings are never returned on the public shape.
+
+### `getForm(formId, options?)`
+
+**Atlas:** `GET /public/sites/:siteId/forms/:formId`
+
+```ts
+const form = await cms.getForm("form_…");
+// form.fields → FormField[]
+// form.honeypotFieldKey → include as an empty hidden input when submitting
+// form.successMessage → optional UI copy after a successful submit
+```
+
+**Returns:** `Form` (`id`, `siteId`, `name`, `slug`, `fields`, `successMessage?`, `honeypotFieldKey`).
+
+**Common errors:** `FORM_NOT_FOUND` (404).
+
+### `submitForm(formId, data, options?)`
+
+**Atlas:** `POST /public/sites/:siteId/forms/:formId/submissions`
+
+```ts
+import { createFormSubmissionTimer } from "@velafa/cms-sdk";
+
+const timer = createFormSubmissionTimer();
+// …user fills the form …
+
+const result = await cms.submitForm(
+  form.id,
+  {
+    name: "Ada",
+    email: "ada@example.com",
+    [form.honeypotFieldKey]: "",
+  },
+  {
+    ...timer,
+    sourceUrl: "https://www.example.com/contact",
+  },
+);
+```
+
+| Param | Notes |
+|-------|--------|
+| `data` | Field values keyed by `FormField.key` (plus empty honeypot) |
+| `options.startedAt` | From `createFormSubmissionTimer()` — Atlas may silently accept suspiciously fast submits |
+| `options.sourceUrl` | Optional page URL where the form was submitted |
+
+**Returns:** `FormSubmitResult` — a full submission, or `{ id, accepted: true }` when Atlas silently accepts (honeypot / too-fast).
+
+**Common errors:** `SUBMISSION_FORM_NOT_FOUND` (404), `SUBMISSION_VALIDATION_FAILED` (400), `SUBMISSION_RATE_LIMITED` (429).
+
+Browser-direct POSTs are CORS-enabled for allowed origins (see [Concepts](./concepts.md)). Prefer a Next.js route handler when you want to keep Atlas URLs off the client.
 
 ## Spotify (reserved data feed keys)
 
