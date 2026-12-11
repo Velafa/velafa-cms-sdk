@@ -5,7 +5,7 @@ import type { ResolveResult, SeoFields } from "../types/index.js";
 /**
  * Builds Next.js `Metadata` from resolve SEO, falling back to entry field title.
  * Includes Open Graph and Twitter card images when `seo.ogImage` is set
- * (page, entry, or site default — already merged by Atlas).
+ * (page, entry, or site default — already merged by the API).
  */
 export function buildMetadata(result: ResolveResult): Metadata {
   const seo = result.seo ?? result.entry?.seo;

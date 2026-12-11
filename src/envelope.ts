@@ -37,6 +37,6 @@ export function unwrapEnvelope<T>(
   if (envelope.data === undefined) {
     throwClientError(CLIENT_ERRORS.EMPTY_DATA);
   }
-  // Trusted boundary: Atlas envelope `data` matches the caller's expected DTO.
+  // Trusted boundary: the API envelope `data` matches the caller's expected DTO.
   return envelope.data as T;
 }

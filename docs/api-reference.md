@@ -1,6 +1,6 @@
 # API reference
 
-TypeScript surfaces exported by `@velafa/cms-sdk` and `@velafa/cms-sdk/next`. Field shapes match Atlas camelCase API mappers.
+TypeScript surfaces exported by `@velafa/cms-sdk` and `@velafa/cms-sdk/next`. Field shapes match the API's camelCase mappers.
 
 ## Package: `@velafa/cms-sdk`
 
@@ -28,7 +28,7 @@ True for resolve / live / artifact not-found codes or HTTP 404.
 |--------|------|-------------|
 | `message` | `string` | Human-readable message |
 | `status` | `number` | HTTP status (`0` for network errors) |
-| `code` | `string \| undefined` | Atlas or SDK error code |
+| `code` | `string \| undefined` | API or SDK error code |
 
 ### `CmsClient` methods
 
@@ -321,7 +321,7 @@ Returns Next.js `Metadata` from SEO / entry title fallbacks, including `openGrap
 
 ### `sitemapResponse(client, options?): Promise<Response>`
 
-Raw Atlas XML for `app/sitemap.xml/route.ts` only.
+Raw API XML for `app/sitemap.xml/route.ts` only.
 
 ### `llmsTxtResponse(client, options?): Promise<Response>`
 

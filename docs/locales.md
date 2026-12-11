@@ -2,24 +2,24 @@
 
 ## Format
 
-Atlas locales use a language-country code such as `en-gb` or `nl-nl` (typically `^[a-z]{2,3}-[a-z]{2}$` on public resolve).
+The API locales use a language-country code such as `en-gb` or `nl-nl` (typically `^[a-z]{2,3}-[a-z]{2}$` on public resolve).
 
 ## How the public API picks a locale
 
 For **resolve**:
 
-1. If the request includes `?locale=…`, Atlas uses that locale.
-2. If omitted, Atlas uses the site’s **default** locale.
+1. If the request includes `?locale=…`, the API uses that locale.
+2. If omitted, the API uses the site’s **default** locale.
 
 The SDK mirrors this:
 
 1. Method `options.locale` if provided
 2. Else `createCmsClient({ defaultLocale })` / `VELAFA_DEFAULT_LOCALE`
-3. Else omit the query param and let Atlas apply the site default
+3. Else omit the query param and let the API apply the site default
 
 ```ts
 await cms.resolve("/about", { locale: "nl-nl" });
-await cms.resolve("/about"); // defaultLocale or Atlas default
+await cms.resolve("/about"); // defaultLocale or the API default
 ```
 
 ## No public locale list
@@ -32,13 +32,13 @@ There is **no** public “list locales” endpoint. Configure supported locales 
 
 ## URL strategies in Next.js
 
-Atlas only accepts locale as a **query parameter** on public APIs. Your site chooses how users see locales:
+The API only accepts locale as a **query parameter** on public APIs. Your site chooses how users see locales:
 
 ### Single locale
 
 Set `VELAFA_DEFAULT_LOCALE` and ignore locale in the URL.
 
-When a site has **only one** locale, Atlas publish writes `sitemap.xml` / `llms.txt` **without** a locale path prefix (e.g. `https://example.com/about`, not `/en-mt/about`). With two or more locales, published artifact URLs are prefixed (`/en-mt/about`, `/nl-nl/about`, …).
+When a site has **only one** locale, publishing writes `sitemap.xml` / `llms.txt` **without** a locale path prefix (e.g. `https://example.com/about`, not `/en-mt/about`). With two or more locales, published artifact URLs are prefixed (`/en-mt/about`, `/nl-nl/about`, …).
 
 ### Query or cookie
 

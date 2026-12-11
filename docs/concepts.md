@@ -1,6 +1,6 @@
 # Concepts
 
-How Velafa Atlas public delivery works, and what this SDK is responsible for.
+How Velafa CMS public delivery works, and what this SDK is responsible for.
 
 ## Multi-tenancy model
 
@@ -18,7 +18,7 @@ Public consumers always address a **site** + **environment**:
 - `siteId` — opaque id (`site_…`)
 - `envId` — opaque id (`env_…`)
 
-There is **no public discovery API**. You configure these ids (and the Atlas base URL) in your website’s environment variables. Knowing the ids is the capability; public routes do not use cookies, bearer tokens, or a `tenantId` header.
+There is **no public discovery API**. You configure these ids (and the API base URL) in your website’s environment variables. Knowing the ids is the capability; public routes do not use cookies, bearer tokens, or a `tenantId` header.
 
 ## Public vs admin
 
@@ -27,7 +27,7 @@ There is **no public discovery API**. You configure these ids (and the Atlas bas
 | `/public/sites/...` | None | This SDK / headless websites |
 | Admin routes (`/sites/...`, `/auth/...`, …) | JWT cookie + `tenantId` | Velafa CMS admin |
 
-Do not call admin APIs from a public website. Prefer **server-side** fetches (RSC, route handlers). Atlas does not expose CORS middleware for browser-direct calls.
+Do not call admin APIs from a public website. Prefer **server-side** fetches (RSC, route handlers). The API does not expose CORS middleware for browser-direct calls.
 
 ## Resolve vs publish
 
@@ -76,7 +76,7 @@ Lookup is exact on `(siteId, key, locale?)`. There is no documented automatic fa
 
 ## Spotify (site-linked)
 
-When Spotify is connected on an Atlas user account and linked on a site, reserved live keys serve listening data through the normal live item API:
+When Spotify is connected on a Velafa CMS user account and linked on a site, reserved live keys serve listening data through the normal live item API:
 
 ```ts
 import { SPOTIFY_LIVE_KEY } from "@velafa/cms-sdk";
@@ -93,7 +93,7 @@ There is **no** public media list/get API. Media URLs (CloudFront / CDN) are emb
 
 ## Layout presets
 
-Atlas seeds templates with these `layoutPreset` values (string constants also exported as `LAYOUT_PRESET`):
+The API seeds templates with these `layoutPreset` values (string constants also exported as `LAYOUT_PRESET`):
 
 | Value | Typical use |
 |-------|-------------|

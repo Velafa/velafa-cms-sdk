@@ -8,7 +8,7 @@ Framework-agnostic client exported from `@velafa/cms-sdk`.
 import { createCmsClient } from "@velafa/cms-sdk";
 
 const cms = createCmsClient({
-  baseUrl: "https://atlas.example.com",
+  baseUrl: "https://cms-api.example.com",
   siteId: "site_…",
   envId: "env_…",
   defaultLocale: "en-gb", // optional
@@ -18,7 +18,7 @@ const cms = createCmsClient({
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `baseUrl` | Yes | Atlas origin without trailing slash |
+| `baseUrl` | Yes | API origin without trailing slash |
 | `siteId` | Yes | Site id |
 | `envId` | Yes | Environment id |
 | `defaultLocale` | No | Used when a method omits `locale` |
@@ -51,7 +51,7 @@ See [Caching](./caching.md).
 
 ## Envelope vs raw bodies
 
-JSON endpoints (`resolve`, `getLiveItem`) return Atlas’s envelope:
+JSON endpoints (`resolve`, `getLiveItem`) return the API’s envelope:
 
 ```json
 { "success": true, "message": "Route resolved.", "data": { … } }
@@ -63,7 +63,7 @@ Artifact endpoints (`getSitemap`, `getLlmsTxt`) return **raw strings** (XML / pl
 
 ## `resolve(path, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/resolve?path=&locale=`
+**API:** `GET /public/sites/:siteId/envs/:envId/resolve?path=&locale=`
 
 ```ts
 const result = await cms.resolve("/");
@@ -75,8 +75,8 @@ const article = await cms.resolve("/blog/hello-world", {
 
 | Param | Notes |
 |-------|--------|
-| `path` | Must include leading slash (`/about`). Required by Atlas. |
-| `options.locale` | Optional; falls back to `defaultLocale`, then Atlas site default. |
+| `path` | Must include leading slash (`/about`). Required by the API. |
+| `options.locale` | Optional; falls back to `defaultLocale`, then the API site default. |
 
 **Returns:** `ResolveResult` (`page`, `template`, `entry?`, `entries?`, `seo?`).
 
@@ -110,7 +110,7 @@ const post = await cms.resolve("/blog/hello-world");
 
 ## `listEntries(collectionId, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/collections/:collectionId/entries?locale=`
+**API:** `GET /public/sites/:siteId/envs/:envId/collections/:collectionId/entries?locale=`
 
 ```ts
 const entries = await cms.listEntries("col_…", {
@@ -125,7 +125,7 @@ const entries = await cms.listEntries("col_…", {
 
 ## `getLiveItem(key, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/live/:key?locale=`
+**API:** `GET /public/sites/:siteId/live/:key?locale=`
 
 ```ts
 const nav = await cms.getLiveItem("header-nav", { locale: "en-gb" });
@@ -140,7 +140,7 @@ Note: live items are **not** scoped to `envId` in the URL (site + key + locale o
 
 ## Spotify (reserved live keys)
 
-When Spotify is connected and linked on a site, Atlas serves reserved live keys via `getLiveItem`. No separate Spotify client methods.
+When Spotify is connected and linked on a site, the API serves reserved live keys via `getLiveItem`. No separate Spotify client methods.
 
 ```ts
 import { SPOTIFY_LIVE_KEY } from "@velafa/cms-sdk";
@@ -160,7 +160,7 @@ Keys: `spotify-currently-playing`, `spotify-top-tracks-all-time`, `spotify-top-t
 
 ## `getSitemap(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/sitemap.xml`
+**API:** `GET /public/sites/:siteId/envs/:envId/sitemap.xml`
 
 ```ts
 const xml = await cms.getSitemap({ next: { revalidate: 3600 } });
@@ -173,7 +173,7 @@ For Next.js, prefer [`sitemapResponse`](./nextjs.md) so you return a proper `Res
 
 ## `getLlmsTxt(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/llms.txt`
+**API:** `GET /public/sites/:siteId/envs/:envId/llms.txt`
 
 ```ts
 const text = await cms.getLlmsTxt();

@@ -42,7 +42,7 @@ export interface CmsClient {
 }
 
 /**
- * Public Atlas delivery client — no auth; configure `baseUrl`, `siteId`, `envId`.
+ * Public API delivery client — no auth; configure `baseUrl`, `siteId`, `envId`.
  */
 export function createCmsClient(config: CmsClientConfig): CmsClient {
   validateConfig(config);

@@ -2,12 +2,12 @@
 
 Helpers from `@velafa/cms-sdk/next` for Next.js **16** (peer `next@^16`).
 
-Import these only in **Server Components**, `generateMetadata`, and Route Handlers. Do not call the client from browser Client Components (Atlas public APIs are not CORS-enabled for that pattern).
+Import these only in **Server Components**, `generateMetadata`, and Route Handlers. Do not call the client from browser Client Components (the public APIs are not CORS-enabled for that pattern).
 
 ## Environment setup
 
 ```bash
-VELAFA_ATLAS_URL=https://atlas.example.com
+VELAFA_ATLAS_URL=https://cms-api.example.com
 VELAFA_SITE_ID=site_…
 VELAFA_ENV_ID=env_…
 VELAFA_DEFAULT_LOCALE=en-gb
@@ -107,7 +107,7 @@ cmsPathFromSegments("about");          // "/about"
 - `alternates.canonical` when `canonical` is set
 - `robots: { index: false, follow: false }` when `noindex` is true
 - `openGraph` / `twitter` when title, description, or `ogImage` is present
-  - `openGraph.images` / `twitter.images` use absolute `seo.ogImage` URLs (Atlas merges page → entry → site default)
+  - `openGraph.images` / `twitter.images` use absolute `seo.ogImage` URLs (the API merges page → entry → site default)
   - `twitter.card` is `summary_large_image` when an image is set
 
 You can still merge with your own fields:
@@ -122,9 +122,9 @@ return {
 };
 ```
 
-## Sitemap (raw Atlas XML)
+## Sitemap (raw API XML)
 
-Atlas publishes a **pre-built XML** artifact. Next’s `app/sitemap.ts` expects a `MetadataRoute.Sitemap` **array of URL objects** — a different shape. Do **not** pass Atlas XML into `sitemap.ts`.
+The API publishes a **pre-built XML** artifact. Next’s `app/sitemap.ts` expects a `MetadataRoute.Sitemap` **array of URL objects** — a different shape. Do **not** pass API XML into `sitemap.ts`.
 
 Use a route handler that proxies the XML:
 
@@ -168,7 +168,7 @@ export async function GET() {
 
 ## Locales in the App Router
 
-Atlas accepts locale as a **query param** on resolve/live. The SDK does not parse locale from the URL path for you.
+The API accepts locale as a **query param** on resolve/live. The SDK does not parse locale from the URL path for you.
 
 Common site strategies:
 

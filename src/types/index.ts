@@ -145,7 +145,7 @@ export type LocaleOptions = CmsRequestOptions & {
 };
 
 export interface CmsClientConfig {
-  /** Atlas API base URL without a trailing slash. */
+  /** CMS API base URL without a trailing slash. */
   baseUrl: string;
   siteId: string;
   envId: string;
