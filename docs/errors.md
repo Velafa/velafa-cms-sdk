@@ -2,14 +2,14 @@
 
 ## `CmsApiError`
 
-Thrown by the client when Atlas returns a failed envelope, a non-OK artifact response, invalid JSON, or a network failure.
+Thrown by the client when the API returns a failed envelope, a non-OK artifact response, invalid JSON, or a network failure.
 
 ```ts
 class CmsApiError extends Error {
   readonly name: "CmsApiError";
   readonly message: string;
   readonly status: number; // HTTP status; `0` for network failures
-  readonly code: string | undefined; // Atlas `code` when present
+  readonly code: string | undefined; // the API `code` when present
 }
 ```
 
@@ -33,7 +33,7 @@ try {
 | `isResolveNotFound(error)` | `code === "RESOLVE_NOT_FOUND"` |
 | `isNotFoundError(error)` | Resolve / data-feed / artifact not-found codes, or HTTP 404 |
 
-## Atlas error codes
+## API error codes
 
 These codes appear on failed JSON envelopes (and are set on `CmsApiError.code` when present):
 
@@ -49,7 +49,7 @@ These codes appear on failed JSON envelopes (and are set on `CmsApiError.code` w
 | `SUBMISSION_RATE_LIMITED` | 429 | Too many submissions from the same client |
 | `VALIDATION_FAILED` | 400 | Missing/invalid input (e.g. resolve without `path`) |
 
-SDK-generated codes (not from Atlas):
+SDK-generated codes (not from the API):
 
 | Code | When |
 |------|------|
@@ -67,7 +67,7 @@ import { resolvePage } from "@velafa/cms-sdk/next";
 const result = await resolvePage(cms, slug);
 ```
 
-If Atlas returns `RESOLVE_NOT_FOUND`, the helper calls `notFound()` from `next/navigation`, which renders your `not-found.tsx` UI. Other errors propagate to the nearest error boundary.
+If the API returns `RESOLVE_NOT_FOUND`, the helper calls `notFound()` from `next/navigation`, which renders your `not-found.tsx` UI. Other errors propagate to the nearest error boundary.
 
 `generateMetadata` may also call `notFound()` the same way when it uses `resolvePage`.
 

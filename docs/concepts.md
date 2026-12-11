@@ -1,6 +1,6 @@
 # Concepts
 
-How Velafa Atlas public delivery works, and what this SDK is responsible for.
+How Velafa CMS public delivery works, and what this SDK is responsible for.
 
 ## Multi-tenancy model
 
@@ -19,7 +19,7 @@ Public consumers always address a **site** + **environment**:
 - `siteId` — opaque id (`site_…`)
 - `envId` — opaque id (`env_…`)
 
-There is **no public discovery API**. You configure these ids (and the Atlas base URL) in your website’s environment variables. Knowing the ids is the capability; public routes do not use cookies, bearer tokens, or a `tenantId` header.
+There is **no public discovery API**. You configure these ids (and the API base URL) in your website’s environment variables. Knowing the ids is the capability; public routes do not use cookies, bearer tokens, or a `tenantId` header.
 
 ## Public vs admin
 
@@ -30,7 +30,7 @@ There is **no public discovery API**. You configure these ids (and the Atlas bas
 
 Do not call admin APIs from a public website. Prefer **server-side** fetches (RSC, route handlers) for reads.
 
-**Form submissions** are the first public **write** (`POST .../forms/:formId/submissions`). Atlas enables CORS for those public form routes using the site’s **Primary URL** (`domain`), each environment’s **domain**, and any extra **Allowed origins**. Browser-direct GETs for other public resources are still not the intended pattern — use the SDK from the server when possible.
+**Form submissions** are the first public **write** (`POST .../forms/:formId/submissions`). The API enables CORS for those public form routes using the site’s **Primary URL** (`domain`), each environment’s **domain**, and any extra **Allowed origins**. Browser-direct GETs for other public resources are still not the intended pattern — use the SDK from the server when possible.
 
 ## Resolve vs publish
 
@@ -91,7 +91,7 @@ Lookup is exact on `(siteId, key, locale?)`. There is no documented automatic fa
 
 ## Spotify (site-linked)
 
-When Spotify is connected on an Atlas user account and linked on a site, reserved keys serve listening data through the normal data feed API:
+When Spotify is connected on a Velafa CMS user account and linked on a site, reserved keys serve listening data through the normal data feed API:
 
 ```ts
 import { SPOTIFY_LIVE_KEY } from "@velafa/cms-sdk";
@@ -117,7 +117,7 @@ await cms.submitForm(form.id, { email: "a@b.c", [form.honeypotFieldKey]: "" }, {
 });
 ```
 
-Public `Form` omits notification settings. Include `honeypotFieldKey` as an empty hidden field. Pass `startedAt` from `createFormSubmissionTimer()` so Atlas can reject bots that submit too quickly.
+Public `Form` omits notification settings. Include `honeypotFieldKey` as an empty hidden field. Pass `startedAt` from `createFormSubmissionTimer()` so the API can reject bots that submit too quickly.
 
 ## Media
 
@@ -125,7 +125,7 @@ There is **no** public media list/get API. Media URLs (CloudFront / CDN) are emb
 
 ## Layout presets
 
-Atlas seeds templates with these `layoutPreset` values (string constants also exported as `LAYOUT_PRESET`):
+The API seeds templates with these `layoutPreset` values (string constants also exported as `LAYOUT_PRESET`):
 
 | Value | Typical use |
 |-------|-------------|

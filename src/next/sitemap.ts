@@ -3,7 +3,7 @@ import { CONTENT_TYPE, HTTP_HEADER, HTTP_STATUS } from "../constants/index.js";
 import type { CmsRequestOptions } from "../types/index.js";
 
 /**
- * Proxies Atlas sitemap XML for `app/sitemap.xml/route.ts`.
+ * Proxies the API sitemap XML for `app/sitemap.xml/route.ts`.
  * Not for Next `app/sitemap.ts` (`MetadataRoute.Sitemap` is a different shape).
  */
 export async function sitemapResponse(

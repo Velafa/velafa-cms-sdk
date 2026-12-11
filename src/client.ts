@@ -72,14 +72,14 @@ export interface CmsClient {
 
 /**
  * Captures `Date.now()` when the user starts filling a form.
- * Pass `startedAt` into `submitForm` so Atlas can reject suspiciously fast bots.
+ * Pass `startedAt` into `submitForm` so the API can reject suspiciously fast bots.
  */
 export function createFormSubmissionTimer(): { startedAt: number } {
   return { startedAt: Date.now() };
 }
 
 /**
- * Public Atlas delivery client — no auth; configure `baseUrl`, `siteId`, `envId`.
+ * Public API delivery client — no auth; configure `baseUrl`, `siteId`, `envId`.
  */
 export function createCmsClient(config: CmsClientConfig): CmsClient {
   validateConfig(config);

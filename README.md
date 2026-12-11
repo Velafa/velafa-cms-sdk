@@ -1,6 +1,6 @@
 # @velafa/cms-sdk
 
-Typed TypeScript client and Next.js App Router helpers for **Velafa Atlas public CMS delivery APIs**.
+Typed TypeScript client and Next.js App Router helpers for **Velafa CMS public delivery APIs**.
 
 Use this package from a Next.js (or any Node 18+) website to resolve published pages, load data feeds, and proxy published `sitemap.xml` / `llms.txt` / `llms-full.txt` / `robots.txt` artifacts.
 
@@ -35,7 +35,7 @@ npm install file:../velafa-cms-sdk
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `VELAFA_ATLAS_URL` | Yes | Atlas base URL (no trailing slash), e.g. `https://atlas.example.com` |
+| `VELAFA_ATLAS_URL` | Yes | API base URL (no trailing slash), e.g. `https://cms-api.example.com` |
 | `VELAFA_SITE_ID` | Yes | Site id (`site_…`) |
 | `VELAFA_ENV_ID` | Yes | Environment id (`env_…`) |
 | `VELAFA_DEFAULT_LOCALE` | No | Default locale (e.g. `en-gb`) when calls omit `locale` |
@@ -90,7 +90,7 @@ export default async function Page(props: Props) {
 | [Concepts](./docs/concepts.md) | Sites, environments, publish vs resolve, auth model |
 | [Client API](./docs/client.md) | `createCmsClient` and every method |
 | [Next.js](./docs/nextjs.md) | Catch-all pages, metadata, sitemap / llms route handlers |
-| [Errors](./docs/errors.md) | `CmsApiError` and Atlas error codes |
+| [Errors](./docs/errors.md) | `CmsApiError` and API error codes |
 | [Locales](./docs/locales.md) | Locale query behavior and URL strategies |
 | [Caching](./docs/caching.md) | `revalidate`, tags, and publish invalidation |
 | [API reference](./docs/api-reference.md) | Types, constants, and signatures |

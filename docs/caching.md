@@ -1,6 +1,6 @@
 # Caching
 
-Atlas does **not** push cache invalidation to your website when editors publish. Your Next.js app owns TTL and on-demand revalidation.
+The API does **not** push cache invalidation to your website when editors publish. Your Next.js app owns TTL and on-demand revalidation.
 
 ## How Next.js interacts with this SDK
 
@@ -43,7 +43,7 @@ revalidateTag("cms");
 // or revalidateTag(`cms:path:/about`);
 ```
 
-Wire the webhook yourself; Atlas does not invoke your site automatically in v1 of this SDK.
+Wire the webhook yourself; the API does not invoke your site automatically in v1 of this SDK.
 
 ### Always fresh
 

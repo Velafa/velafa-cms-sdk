@@ -8,7 +8,7 @@ Framework-agnostic client exported from `@velafa/cms-sdk`.
 import { createCmsClient } from "@velafa/cms-sdk";
 
 const cms = createCmsClient({
-  baseUrl: "https://atlas.example.com",
+  baseUrl: "https://cms-api.example.com",
   siteId: "site_…",
   envId: "env_…",
   defaultLocale: "en-gb", // optional
@@ -18,7 +18,7 @@ const cms = createCmsClient({
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `baseUrl` | Yes | Atlas origin without trailing slash |
+| `baseUrl` | Yes | API origin without trailing slash |
 | `siteId` | Yes | Site id |
 | `envId` | Yes | Environment id |
 | `defaultLocale` | No | Used when a method omits `locale` |
@@ -51,7 +51,7 @@ See [Caching](./caching.md).
 
 ## Envelope vs raw bodies
 
-JSON endpoints (`resolve`, `getDataFeed`, `getForm`, `submitForm`) return Atlas’s envelope:
+JSON endpoints (`resolve`, `getDataFeed`, `getForm`, `submitForm`) return the API’s envelope:
 
 ```json
 { "success": true, "message": "Route resolved.", "data": { … } }
@@ -63,7 +63,7 @@ Artifact endpoints (`getSitemap`, `getLlmsTxt`, `getLlmsFullTxt`, `getRobotsTxt`
 
 ## `resolve(path, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/resolve?path=&locale=`
+**API:** `GET /public/sites/:siteId/envs/:envId/resolve?path=&locale=`
 
 ```ts
 const result = await cms.resolve("/");
@@ -75,14 +75,14 @@ const article = await cms.resolve("/blog/hello-world", {
 
 | Param | Notes |
 |-------|--------|
-| `path` | Must include leading slash (`/about`). Required by Atlas. |
-| `options.locale` | Optional; falls back to `defaultLocale`, then Atlas site default. |
+| `path` | Must include leading slash (`/about`). Required by the API. |
+| `options.locale` | Optional; falls back to `defaultLocale`, then the API site default. |
 
 **Returns:** `ResolveResult` (`page`, `template`, `entry?`, `entries?`, `seo?`).
 
 - Collection **detail** routes set `entry`.
 - Collection **listing** routes (path without `:slug`) set `entries` to published entries for that page’s collection.
-- `seo.ogImage` / `seo.ogImageAlt` are **already merged** by Atlas: page SEO → entry SEO → site default OG for the env’s pinned version.
+- `seo.ogImage` / `seo.ogImageAlt` are **already merged** by the API: page SEO → entry SEO → site default OG for the env’s pinned version.
 
 **Common errors:** `RESOLVE_NOT_FOUND` (404), `ENVIRONMENT_NOT_FOUND`, `VALIDATION_FAILED` (missing path).
 
@@ -112,7 +112,7 @@ const post = await cms.resolve("/blog/hello-world");
 
 ## `listEntries(collectionId, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/collections/:collectionId/entries?locale=`
+**API:** `GET /public/sites/:siteId/envs/:envId/collections/:collectionId/entries?locale=`
 
 ```ts
 const entries = await cms.listEntries("col_…", {
@@ -127,7 +127,7 @@ const entries = await cms.listEntries("col_…", {
 
 ## `getDataFeed(key, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/data-feeds/:key?locale=`
+**API:** `GET /public/sites/:siteId/data-feeds/:key?locale=`
 
 ```ts
 const nav = await cms.getDataFeed("header-nav", { locale: "en-gb" });
@@ -142,7 +142,7 @@ Note: data feeds are **not** scoped to `envId` in the URL (site + key + locale o
 
 ## `getSiteSettings(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/settings`
+**API:** `GET /public/sites/:siteId/envs/:envId/settings`
 
 ```ts
 const settings = await cms.getSiteSettings({
@@ -164,7 +164,7 @@ Public forms are **site-scoped** (not env-pinned). Notification settings are nev
 
 ### `getForm(formId, options?)`
 
-**Atlas:** `GET /public/sites/:siteId/forms/:formId`
+**API:** `GET /public/sites/:siteId/forms/:formId`
 
 ```ts
 const form = await cms.getForm("form_…");
@@ -179,7 +179,7 @@ const form = await cms.getForm("form_…");
 
 ### `submitForm(formId, data, options?)`
 
-**Atlas:** `POST /public/sites/:siteId/forms/:formId/submissions`
+**API:** `POST /public/sites/:siteId/forms/:formId/submissions`
 
 ```ts
 import { createFormSubmissionTimer } from "@velafa/cms-sdk";
@@ -204,18 +204,18 @@ const result = await cms.submitForm(
 | Param | Notes |
 |-------|--------|
 | `data` | Field values keyed by `FormField.key` (plus empty honeypot) |
-| `options.startedAt` | From `createFormSubmissionTimer()` — Atlas may silently accept suspiciously fast submits |
+| `options.startedAt` | From `createFormSubmissionTimer()` — the API may silently accept suspiciously fast submits |
 | `options.sourceUrl` | Optional page URL where the form was submitted |
 
-**Returns:** `FormSubmitResult` — a full submission, or `{ id, accepted: true }` when Atlas silently accepts (honeypot / too-fast).
+**Returns:** `FormSubmitResult` — a full submission, or `{ id, accepted: true }` when the API silently accepts (honeypot / too-fast).
 
 **Common errors:** `SUBMISSION_FORM_NOT_FOUND` (404), `SUBMISSION_VALIDATION_FAILED` (400), `SUBMISSION_RATE_LIMITED` (429).
 
-Browser-direct POSTs are CORS-enabled for allowed origins (see [Concepts](./concepts.md)). Prefer a Next.js route handler when you want to keep Atlas URLs off the client.
+Browser-direct POSTs are CORS-enabled for allowed origins (see [Concepts](./concepts.md)). Prefer a Next.js route handler when you want to keep API URLs off the client.
 
 ## Spotify (reserved data feed keys)
 
-When Spotify is connected and linked on a site, Atlas serves reserved keys via `getDataFeed`. No separate Spotify client methods.
+When Spotify is connected and linked on a site, the API serves reserved keys via `getDataFeed`. No separate Spotify client methods.
 
 ```ts
 import { SPOTIFY_LIVE_KEY } from "@velafa/cms-sdk";
@@ -235,7 +235,7 @@ Keys: `spotify-currently-playing`, `spotify-top-tracks-all-time`, `spotify-top-t
 
 ## `getSitemap(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/sitemap.xml`
+**API:** `GET /public/sites/:siteId/envs/:envId/sitemap.xml`
 
 ```ts
 const xml = await cms.getSitemap({ next: { revalidate: 3600 } });
@@ -248,7 +248,7 @@ For Next.js, prefer [`sitemapResponse`](./nextjs.md) so you return a proper `Res
 
 ## `getLlmsTxt(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/llms.txt`
+**API:** `GET /public/sites/:siteId/envs/:envId/llms.txt`
 
 ```ts
 const text = await cms.getLlmsTxt();
@@ -258,7 +258,7 @@ const text = await cms.getLlmsTxt();
 
 ## `getLlmsFullTxt(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/llms-full.txt`
+**API:** `GET /public/sites/:siteId/envs/:envId/llms-full.txt`
 
 ```ts
 const text = await cms.getLlmsFullTxt();
@@ -270,7 +270,7 @@ Longer dump with titles, URLs, and SEO descriptions. Same include rules as `llms
 
 ## `getRobotsTxt(options?)`
 
-**Atlas:** `GET /public/sites/:siteId/envs/:envId/robots.txt`
+**API:** `GET /public/sites/:siteId/envs/:envId/robots.txt`
 
 ```ts
 const text = await cms.getRobotsTxt();

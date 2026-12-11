@@ -111,7 +111,7 @@ export interface ResolveResult {
   /** Present on collection listing resolves (path without `:slug`). */
   entries?: Entry[];
   /**
-   * SEO for this resolve. `ogImage` / `ogImageAlt` are already merged by Atlas:
+   * SEO for this resolve. `ogImage` / `ogImageAlt` are already merged by the API:
    * page SEO → entry SEO → site default OG for the env’s pinned version.
    */
   seo?: SeoFields;
@@ -219,7 +219,7 @@ export type FormSubmitOptions = CmsRequestOptions & {
 };
 
 export interface CmsClientConfig {
-  /** Atlas API base URL without a trailing slash. */
+  /** CMS API base URL without a trailing slash. */
   baseUrl: string;
   siteId: string;
   envId: string;

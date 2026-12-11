@@ -7,7 +7,7 @@ import {
 } from "../constants/index.js";
 import type { CmsRequestOptions } from "../types/index.js";
 
-/** Proxies Atlas robots.txt for `app/robots.txt/route.ts`. */
+/** Proxies the API robots.txt for `app/robots.txt/route.ts`. */
 export async function robotsTxtResponse(
   client: CmsClient,
   options?: CmsRequestOptions,

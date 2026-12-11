@@ -2,7 +2,7 @@
   "name": "@velafa/cms-sdk",
   "version": "0.2.0",
   "private": false,
-  "description": "Typed client and Next.js helpers for Velafa Atlas public CMS delivery APIs",
+  "description": "Typed client and Next.js helpers for Velafa CMS public delivery APIs",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

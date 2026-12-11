@@ -7,7 +7,7 @@ import {
 } from "../constants/index.js";
 import type { CmsRequestOptions } from "../types/index.js";
 
-/** Proxies Atlas llms.txt for `app/llms.txt/route.ts`. */
+/** Proxies the API llms.txt for `app/llms.txt/route.ts`. */
 export async function llmsTxtResponse(
   client: CmsClient,
   options?: CmsRequestOptions,
